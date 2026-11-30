@@ -5233,13 +5233,16 @@ function plh_filter_villas() {
   $price = isset($_POST['price']) ? sanitize_text_field($_POST['price']) : '';
   
   // Build query args
+  // post_status must be explicit: admin-ajax runs in admin context, where a
+  // query without it also returns drafts, pending and scheduled villas.
   $args = [
     'post_type' => 'villa',
+    'post_status' => 'publish',
     'posts_per_page' => -1,
     'orderby' => 'date',
     'order' => 'DESC',
   ];
-  
+
   // Collection taxonomy filter
   if (!empty($collection)) {
     $args['tax_query'] = [[
