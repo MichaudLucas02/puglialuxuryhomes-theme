@@ -142,7 +142,7 @@
         </script>
         <?php endif; ?>
     <section class="homepage-intro">
-        <h2><?php echo esc_html(plh_t('A boutique villa rental agency in Puglia.')); ?></h2>
+        <h2><?php echo esc_html(plh_t('THE BOUTIQUE AGENCY for LUXURY VILLA RENTALS in PUGLIA')); ?></h2>
         <p class="p-title homepage-intro-subtitle"><?php echo esc_html(plh_t('Few villas. All exceptional.')); ?></p>
         <p><?php echo esc_html(plh_t('Rare properties, from the Itria Valley to the southern coast of Salento. Villas with private pools, trulli, historic palazzi and former masserias. A tight selection, one single standard. Bespoke concierge service, five-star hospitality.')); ?></p>
     </section>

@@ -6917,6 +6917,8 @@ html {
   letter-spacing: 0.02em;
   white-space: normal;
 }
+/* Keep the typed mix of capitals and lowercase (home h2s are forced uppercase) */
+.home .homepage .homepage-intro h2 { text-transform: none; text-wrap: balance; }
 
 .homepage-intro p {
   font-family: 'Raleway', sans-serif;
@@ -8372,8 +8374,10 @@ html {
   .our-story-box { flex-direction: column; min-height: 0; }
   .our-story-box .our-story-col { padding: 28px 6vw; }
   .our-story-box .our-story-media img { height: 320px; min-height: 0; }
-  /* Photo first on mobile, as on the Concierge page */
-  .our-story-box .our-story-media { order: -1; }
+  /* Client request: on mobile the photo / video comes under the text */
+  .our-story-box .our-story-media,
+  .our-story-box .our-story-col.narrow { order: 1; }
+  .our-story-box .our-story-col.narrow { padding-top: 0; }
 }
 @media (max-width: 520px) {
   .our-story-box .our-story-media img { height: 250px; }
