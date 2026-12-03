@@ -414,6 +414,8 @@ body { margin: 0; }
 
 /* ── Mobile ───────────────────────────────────────────── */
 @media (max-width: 775px) {
+    /* Between 721 and 775px the header still has its two rows (~140px) */
+    .homepage { padding-top: 144px; }
     .map-toggle-bar { display: flex; }
     .villas-split {
         flex-direction: column;
@@ -442,6 +444,10 @@ body { margin: 0; }
     .filter-select { width: 100%; min-width: auto; }
     .reset-filters { width: 100%; margin-left: 0; }
     .villas-grid { grid-template-columns: 1fr; }
+}
+/* From 720px down the header is a single ~68px row */
+@media (max-width: 720px) {
+    .homepage { padding-top: 72px; }
 }
 </style>
 
