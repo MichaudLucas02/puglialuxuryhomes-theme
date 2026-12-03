@@ -2576,7 +2576,9 @@ a.management-link:hover img {
   left: 50%;
   width: 177.78%;
   height: 125%;
-  transform: translate(-50%, -50%);
+  /* Slight zoom: some videos (e.g. Seaside) have black side bands built into
+     the file; this pushes them outside the visible area. */
+  transform: translate(-50%, -50%) scale(1.15);
 }
 
 .collection-description-image.collection-fallback {
