@@ -487,19 +487,6 @@ body { margin: 0; }
                 </div>
             </div>
 
-            <div class="filter-section">
-                <p class="filter-section__title"><?php echo esc_html(plh_t('Price per night')); ?></p>
-                <div class="filter-pills" data-filter="price">
-                    <button class="filter-pill active" data-value=""><?php echo esc_html(plh_t('Any')); ?></button>
-                    <button class="filter-pill" data-value="0-600"><?php echo esc_html(plh_t('Up to €600')); ?></button>
-                    <button class="filter-pill" data-value="600-1200">€600 – €1,200</button>
-                    <button class="filter-pill" data-value="1200-2000">€1,200 – €2,000</button>
-                    <button class="filter-pill" data-value="2000-3000">€2,000 – €3,000</button>
-                    <button class="filter-pill" data-value="3000-5000">€3,000 – €5,000</button>
-                    <button class="filter-pill" data-value="5000-999999"><?php echo esc_html(plh_t('More than €5,000')); ?></button>
-                </div>
-            </div>
-
         </div>
         <div class="filter-drawer__footer">
             <button class="filter-reset-btn" id="filter-reset"><?php echo esc_html(plh_t('Reset')); ?></button>
