@@ -8382,3 +8382,17 @@ html {
 @media (max-width: 520px) {
   .our-story-box .our-story-media img { height: 250px; }
 }
+
+/* Our Story mission video (YouTube Short, 9:16): the old padding-bottom
+   trick took its height from the whole column, not from the capped width,
+   so the box was far too tall. Size it from its own width instead. */
+.our-story-box .video-container {
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  padding-bottom: 0;
+  aspect-ratio: 9 / 16;
+}
+@media (max-width: 768px) {
+  .our-story-box .video-container { max-width: 220px; padding-bottom: 0; }
+}
