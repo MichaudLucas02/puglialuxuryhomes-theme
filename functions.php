@@ -2179,6 +2179,21 @@ function plh_render_villa_gallery_sections($post_id, $sections = 10) {
     );
   };
 
+  // A layout with some of its 4 photos missing keeps its fixed height and
+  // leaves empty space, so it is drawn as a compact grid of the photos it has.
+  $partial = function(array $ids) use ($img) {
+    $ids = array_values(array_filter($ids));
+    echo '<div class="gallery-partial gallery-partial--' . count($ids) . '">';
+    foreach ($ids as $id) {
+      echo '<div class="gallery-partial__item">' . $img($id) . '</div>';
+    }
+    echo '</div>';
+  };
+  $is_full = function(array $layout, array $keys) {
+    foreach ($keys as $k) { if (empty($layout[$k])) return false; }
+    return true;
+  };
+
   echo '<div class="gallery">';
 
   for ($s = 1; $s <= $sections; $s++) {
@@ -2188,8 +2203,10 @@ function plh_render_villa_gallery_sections($post_id, $sections = 10) {
     // If disabled AND empty, skip
     if (!$enabled && !array_filter($A) && !array_filter($B)) continue;
 
-    // --- Layout A ---
-    if (array_filter($A)) {
+    // --- Layout A --- (partly filled: compact grid in the same place)
+    if (array_filter($A) && !$is_full($A, ['a1','a2','a3','a4'])) {
+      $partial([$A['a1'] ?? null, $A['a2'] ?? null, $A['a3'] ?? null, $A['a4'] ?? null]);
+    } elseif (array_filter($A)) {
       echo '<div class="gallery-container">';
         echo '<div class="gallery-column-1">';
           echo '<div class="container-photo-11">';
@@ -2208,8 +2225,10 @@ function plh_render_villa_gallery_sections($post_id, $sections = 10) {
       echo '</div>';
     }
 
-    // --- Layout B ---
-    if (array_filter($B)) {
+    // --- Layout B --- (partly filled: compact grid in the same place)
+    if (array_filter($B) && !$is_full($B, ['b1','b2','b3','b4'])) {
+      $partial([$B['b1'] ?? null, $B['b2'] ?? null, $B['b3'] ?? null, $B['b4'] ?? null]);
+    } elseif (array_filter($B)) {
       echo '<div class="gallery-container-2">';
         echo '<div class="gallery2-row1">'.$img($B['b1'] ?? null).'</div>';
         echo '<div class="gallery2-row2">';

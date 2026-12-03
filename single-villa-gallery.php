@@ -159,6 +159,20 @@ if (have_posts()) : the_post(); ?>
     height: calc(50% - 5px) !important;
 }
 
+/* Partly filled section: only the photos that exist, no empty space */
+.gallery-partial {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 30vw;
+    gap: 10px;
+    width: 100% !important;
+}
+.gallery-partial--1 { grid-template-columns: 1fr; grid-auto-rows: 45vw; }
+.gallery-partial--3 .gallery-partial__item:first-child { grid-column: 1 / -1; }
+.gallery-partial__item { display: flex; overflow: hidden; min-width: 0; }
+.gallery-partial__item img { cursor: pointer; transition: transform 0.2s ease-in-out; }
+.gallery-partial__item img:hover { transform: scale(1.02); }
+
 /* ✅ FIXED: Lightbox now works properly */
 #lightbox {
     display: none; /* Removed !important so JavaScript can control visibility */
@@ -216,7 +230,11 @@ if (have_posts()) : the_post(); ?>
 
     .gallery-container-2 {
         gap: 5px !important;
-        
+
+    }
+
+    .gallery-partial {
+        gap: 5px;
     }
 
     .gallery-column-1, .gallery-column-2 {
