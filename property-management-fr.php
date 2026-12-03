@@ -12,7 +12,7 @@ get_header(); ?>
     <section class="villa-submission-section">
         <div class="container">
             <div class="submission-intro">
-                <h2>Listez votre villa avec nous</h2>
+                <h2>Listez votre villa<br> avec nous</h2>
                 <p>Vous souhaitez inscrire votre villa de luxe sur notre plateforme ? Remplissez le formulaire ci-dessous et notre équipe vous recontactera rapidement.</p>
             </div>
             
