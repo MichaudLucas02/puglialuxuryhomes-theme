@@ -9,6 +9,7 @@ $all_villas = new WP_Query([
     'posts_per_page' => -1,
     'orderby'        => 'date',
     'order'          => 'DESC',
+    'plh_ranked'     => true, // ranking set in inc/villa-order.php
 ]);
 
 // First pass: collect map data

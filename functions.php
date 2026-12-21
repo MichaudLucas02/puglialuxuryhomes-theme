@@ -8,6 +8,9 @@ add_action('init', function () {
 // Optional tag on a villa ("Opening year"…), shown on cards, the map popup and the villa hero
 require_once get_template_directory() . '/inc/villa-tag.php';
 
+// Villa order on the villas page: ranking list in inc/villa-order.php
+require_once get_template_directory() . '/inc/villa-order.php';
+
 // Theme supports
 add_action('after_setup_theme', function () {
   add_theme_support('title-tag');
@@ -5260,6 +5263,7 @@ function plh_filter_villas() {
     'posts_per_page' => -1,
     'orderby' => 'date',
     'order' => 'DESC',
+    'plh_ranked' => true, // same order as the villas page (inc/villa-order.php)
   ];
 
   // Collection taxonomy filter
